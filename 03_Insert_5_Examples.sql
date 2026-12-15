@@ -1,5 +1,3 @@
--- Switch to USER2 and Insert 5 Valid Enrollments --
-CONNECT USER2@"//localhost:1521/FREEPDB1"
 -- Enrollment 1: ACTIVE
 INSERT INTO Enrollments
 (Enrollments_ID, Student_ID, Course_ID, Enrollment_Date, Amount, Status)
