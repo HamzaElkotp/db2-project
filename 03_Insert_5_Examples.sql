@@ -1,3 +1,5 @@
+ALTER SESSION SET CURRENT_SCHEMA = USER1;
+
 -- Enrollment 1: ACTIVE
 INSERT INTO Enrollments
 (Enrollments_ID, Student_ID, Course_ID, Enrollment_Date, Amount, Status)
