@@ -1,8 +1,3 @@
--- Make sure to run this script after connecting as USER1.
--- Password: User1Pass
--- Service name: FREEPDB1
-
-
 -- Enable output in SQL Developer
 SET SERVEROUTPUT ON;
 
