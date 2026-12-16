@@ -1,13 +1,7 @@
--- Make sure to run this script after connecting as USER1.
--- Password: User1Pass
--- Service name: FREEPDB1
-
 -- Enable output in SQL Developer
 SET SERVEROUTPUT ON;
 
-
 -- Course Capacity and Available Seats Report
-
 SELECT
     C.COURSE_ID,
     C.TITLE AS COURSE_TITLE,
