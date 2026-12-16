@@ -8,3 +8,4 @@
 | 02_Create_Tables_and_USER2.sql | Make sure to run it after connecting as `USER1`, Password is: `User1Pass`, Service name = `FREEPDB1` |
 | 03_Insert_5_Examples.sql | Make sure to run it after connecting as `USER2`, Password is: `User2Pass`, Service name = `FREEPDB1` |
 | 04_Verify_and_qouta.sql | Make sure to run it after connecting as `MANAGER_USER`, Password is: `Manager123`, Service name = `FREEPDB1` |
+| 05_functions.sql | Make sure to run it after connecting as `USER1`, Password is: `User1Pass`, Service name = `FREEPDB1` |
