@@ -15,4 +15,4 @@
 | 08_Course Capacity.sql | Make sure to run it after connecting as `USER1`, Password is: `User1Pass`, Service name = `FREEPDB1` |
 | 09_View_and_Summary.sql | Make sure to run it after connecting as `USER1`, Password is: `User1Pass`, Service name = `FREEPDB1` |
 | 10_trigger.sql | Make sure to run it after connecting as `USER1`, Password is: `User1Pass`, Service name = `FREEPDB1` |
-| 11_trigger.sql | Mote the comment before running bro! some parts are on `USER1` others on `USER2` others on `MANAGER_USER` |
+| 11_blocking_deadlock.sql | Mote the comment before running bro! some parts are on `USER1` others on `USER2` others on `MANAGER_USER` |
