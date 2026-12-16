@@ -1,4 +1,7 @@
-ALTER SESSION SET CURRENT_SCHEMA = USER1;
+CREATE SYNONYM Enrollments FOR USER1.Enrollments;
+CREATE SYNONYM Courses FOR USER1.Courses;
+CREATE SYNONYM Students FOR USER1.Students;
+CREATE SYNONYM Enrollments_SEQ FOR USER1.Enrollments_SEQ;
 
 -- Enrollment 1: ACTIVE
 INSERT INTO Enrollments
