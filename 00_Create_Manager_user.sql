@@ -1,5 +1,8 @@
 -- Connect via SQL*Plus or SQL Developer as SYSDBA
-ALTER SESSION SET CONTAINER = FREEPDB1;
+ALTER SESSION SET CONTAINER = PROJ20_DBA;
+
+-- Verify you are inside PROJ20_PDB
+SELECT SYS_CONTEXT('USERENV', 'CON_NAME') FROM dual;
 
 -- Verify you are inside the PDB
 SHOW CON_NAME;
