@@ -1,4 +1,3 @@
--- Enable output in SQL Developer
 SET SERVEROUTPUT ON;
 
 -- View 1: Enrollment Details

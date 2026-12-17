@@ -1,4 +1,3 @@
--- Enable output in SQL Developer
 SET SERVEROUTPUT ON;
 
 DECLARE
@@ -22,7 +21,6 @@ BEGIN
     )
     LOOP
 
-        -- Determine the enrollment status label
         IF REC.STATUS = 'ACTIVE' THEN
             V_STATUS_LABEL := 'In progress';
 
@@ -34,7 +32,6 @@ BEGIN
 
         END IF;
 
-        -- Display enrollment information
         DBMS_OUTPUT.PUT_LINE('-----------------------------------');
 
         DBMS_OUTPUT.PUT_LINE(

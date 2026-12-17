@@ -1,19 +1,4 @@
-
--- =============================================
--- PROJECT 20: ONLINE COURSE PLATFORM SYSTEM
--- Part (d): Three Functions
--- Owner: USER1
--- Database: FREEPDB1
--- =============================================
-
 SHOW USER;
-
--- =============================================
--- FUNCTION 1:
--- Average Enrollment Amount by Category
--- Excludes CANCELLED enrollments
--- Returns 0 if no matching records exist
--- =============================================
 
 CREATE OR REPLACE FUNCTION FN_AVG_AMOUNT_BY_CATEGORY (
     P_CATEGORY IN VARCHAR2
@@ -36,13 +21,6 @@ BEGIN
 END;
 /
 
--- =============================================
--- FUNCTION 2:
--- Total Amount Paid by a Student
--- Excludes CANCELLED enrollments
--- Returns 0 if no matching records exist
--- =============================================
-
 CREATE OR REPLACE FUNCTION FN_TOTAL_AMOUNT_BY_STUDENT (
     P_STUDENT_ID IN NUMBER
 )
@@ -61,14 +39,6 @@ BEGIN
 
 END;
 /
-
--- =============================================
--- FUNCTION 3:
--- Most Enrolled Course Title
--- Excludes CANCELLED enrollments
--- Ties are broken by the smallest COURSE_ID
--- Returns NULL if no matching records exist
--- =============================================
 
 CREATE OR REPLACE FUNCTION FN_MOST_ENROLLED_COURSE
 RETURN VARCHAR2
@@ -103,46 +73,29 @@ EXCEPTION
 END;
 /
 
--- =============================================
--- TESTING THE THREE FUNCTIONS
--- =============================================
+-- TESTING
 
--- Test 1: Average Amount for an existing category
 SELECT FN_AVG_AMOUNT_BY_CATEGORY('Database')
        AS AVG_AMOUNT
 FROM DUAL;
 
--- Test 1: Non-existing category (Expected: 0)
 SELECT FN_AVG_AMOUNT_BY_CATEGORY('NonExisting')
        AS AVG_AMOUNT
 FROM DUAL;
 
-
--- Test 2: Total Amount for a student
--- Replace 1 with a student having ACTIVE
--- or COMPLETED enrollments
 SELECT FN_TOTAL_AMOUNT_BY_STUDENT(1)
        AS TOTAL_AMOUNT
 FROM DUAL;
 
--- Test 2: Student 3 (Expected: 0 if all
--- their enrollments are CANCELLED)
 SELECT FN_TOTAL_AMOUNT_BY_STUDENT(3)
        AS TOTAL_AMOUNT
 FROM DUAL;
 
-
--- Test 3: Most enrolled course
 SELECT FN_MOST_ENROLLED_COURSE()
        AS MOST_ENROLLED_COURSE
 FROM DUAL;
 
 
--- =============================================
--- ADDITIONAL VERIFICATION QUERIES
--- =============================================
-
--- Check enrollment counts and ranking
 SELECT
     C.COURSE_ID,
     C.TITLE,
@@ -155,7 +108,6 @@ GROUP BY C.COURSE_ID, C.TITLE
 ORDER BY TOTAL_ENROLLMENTS DESC, C.COURSE_ID ASC;
 
 
--- Check compilation status
 SELECT
     OBJECT_NAME,
     STATUS
@@ -168,8 +120,6 @@ AND OBJECT_NAME IN (
 )
 ORDER BY OBJECT_NAME;
 
-
--- Check compilation errors
 SELECT
     NAME,
     LINE,

@@ -1,15 +1,6 @@
--- =====================================================================
--- 04_procedure.sql      (Part e - ENROLL_STUDENT)
--- Run as: USER1 on FREEPDB1 (the procedure must be owned by USER1)
--- Uses: Courses(Course_ID, Capacity, Price), Students(Student_ID),
---       Enrollments(Enrollments_ID, Student_ID, Course_ID,
---                   Enrollment_Date, Amount, Status), Enrollments_SEQ
--- =====================================================================
 SET SERVEROUTPUT ON
 
--- ---------------------------------------------------------------------
--- 1) Stored procedure
--- ---------------------------------------------------------------------
+
 CREATE OR REPLACE PROCEDURE ENROLL_STUDENT (
     p_course_id  IN Courses.Course_ID%TYPE,
     p_student_id IN Students.Student_ID%TYPE
@@ -19,8 +10,6 @@ CREATE OR REPLACE PROCEDURE ENROLL_STUDENT (
     v_active    NUMBER;
     v_already   NUMBER;
 BEGIN
-    -- Look up Capacity and Price. FOR UPDATE locks the course row so two
-    -- sessions cannot take the last seat at the same time.
     BEGIN
         SELECT Capacity, Price
           INTO v_capacity, v_price
@@ -60,13 +49,11 @@ BEGIN
             ' already has an ACTIVE enrollment in course ' || p_course_id || '.');
     END IF;
 
-    -- Insert the row: Amount = course Price, Status = ACTIVE
     INSERT INTO Enrollments
         (Enrollments_ID, Student_ID, Course_ID, Enrollment_Date, Amount, Status)
     VALUES
         (Enrollments_SEQ.NEXTVAL, p_student_id, p_course_id, SYSDATE, v_price, 'ACTIVE');
 
-    -- No COMMIT here: the caller decides commit / rollback.
 END ENROLL_STUDENT;
 /
 SHOW ERRORS PROCEDURE ENROLL_STUDENT
@@ -74,9 +61,8 @@ SHOW ERRORS PROCEDURE ENROLL_STUDENT
 -- Allow USER2 (data entry) to call it as USER1.ENROLL_STUDENT(...)
 GRANT EXECUTE ON ENROLL_STUDENT TO USER2;
 
--- ---------------------------------------------------------------------
+
 -- 2) Tests
--- ---------------------------------------------------------------------
 PROMPT === Enrollments BEFORE the tests ===
 SELECT Enrollments_ID, Student_ID, Course_ID, Enrollment_Date, Amount, Status
   FROM Enrollments ORDER BY Enrollments_ID;
@@ -122,6 +108,4 @@ PROMPT === Enrollments AFTER the tests (only Test 1 added a row) ===
 SELECT Enrollments_ID, Student_ID, Course_ID, Enrollment_Date, Amount, Status
   FROM Enrollments ORDER BY Enrollments_ID;
 
--- Undo the test row so the seed data stays clean for the other members.
--- (Remove this line if you want the new row to stay in the table.)
 ROLLBACK;

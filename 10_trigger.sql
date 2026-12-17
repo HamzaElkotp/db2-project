@@ -1,6 +1,3 @@
--- Part K: Enrollment Audit Trigger
--- Run as USER1 on FREEPDB1.
-
 SHOW USER;
 
 CREATE OR REPLACE TRIGGER TRG_Enrollments_Audit
@@ -26,7 +23,6 @@ END;
 
 SHOW ERRORS TRIGGER TRG_Enrollments_Audit
 
--- Verify trigger
 SELECT
     OBJECT_NAME,
     STATUS
@@ -44,10 +40,8 @@ WHERE TYPE = 'TRIGGER'
 AND NAME = 'TRG_ENROLLMENTS_AUDIT'
 ORDER BY SEQUENCE;
 
--- Test trigger
 SAVEPOINT trigger_test_start;
 
--- DO NOT COMMIT before the final rollback.
 
 UPDATE Enrollments
 SET Status = CASE

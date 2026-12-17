@@ -1,7 +1,5 @@
--- Enable output in SQL Developer
 SET SERVEROUTPUT ON;
 
--- Course Capacity and Available Seats Report
 SELECT
     C.COURSE_ID,
     C.TITLE AS COURSE_TITLE,
