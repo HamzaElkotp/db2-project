@@ -56,19 +56,19 @@ CREATE TABLE Enrollments_LOG (
 
 -- 6. Insert 5 Sample Courses
 INSERT INTO Courses (Course_ID, Title, Category, Price, Capacity)
-VALUES (1, 'Python Programming', 'Programming', 1500, 1);
+VALUES (Courses_SEQ.NEXTVAL, 'Python Programming', 'Programming', 1500, 1);
 
 INSERT INTO Courses (Course_ID, Title, Category, Price, Capacity)
-VALUES (2, 'Java Programming', 'Programming', 2000, 20);
+VALUES (Courses_SEQ.NEXTVAL, 'Java Programming', 'Programming', 2000, 20);
 
 INSERT INTO Courses (Course_ID, Title, Category, Price, Capacity)
-VALUES (3, 'Database Fundamentals', 'Database', 1200, 15);
+VALUES (Courses_SEQ.NEXTVAL, 'Database Fundamentals', 'Database', 1200, 15);
 
 INSERT INTO Courses (Course_ID, Title, Category, Price, Capacity)
-VALUES (4, 'Machine Learning', 'AI', 2500, 10);
+VALUES (Courses_SEQ.NEXTVAL, 'Machine Learning', 'AI', 2500, 10);
 
 INSERT INTO Courses (Course_ID, Title, Category, Price, Capacity)
-VALUES (5, 'Deep Learning', 'AI', 3000, 12);
+VALUES (Courses_SEQ.NEXTVAL, 'Deep Learning', 'AI', 3000, 12);
 
 COMMIT;
 
